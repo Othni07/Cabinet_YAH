@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const renderCard = (item) => {
     const typeLabel = TYPE_LABELS[item.type] || 'Vente';
-    const photo = item.photo || 'assets/img/ventes/placeholder.svg';
+    const photo = /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(item.photo || '') ? item.photo : '';
     const titre = escapeHtml(item.titre);
 
     const card = document.createElement('div');
@@ -32,7 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = `
       <div class="sale-card__media">
         <span class="sale-card__type">${escapeHtml(typeLabel)}</span>
-        <img src="${escapeHtml(photo)}" alt="${titre}" loading="lazy">
+        ${photo
+          ? `<img src="${escapeHtml(photo)}" alt="${titre}" loading="lazy">`
+          : '<!-- IMAGE A FOURNIR : photo du bien -->'}
       </div>
       <div class="sale-card__body">
         <h3>${titre}</h3>

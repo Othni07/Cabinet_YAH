@@ -704,7 +704,7 @@ p { color: var(--color-text-muted); }
   display: inline-block;
   transition: color 0.3s ease, transform 0.3s ease;
 }
-.mission h2 { font-size: var(--text-lg); margin-bottom: 10px; }
+.mission h2, .mission h3 { font-size: var(--text-lg); margin-bottom: 10px; }
 .mission p { margin-bottom: 12px; }
 .mission ul { display: flex; flex-direction: column; gap: var(--space-2); }
 .mission .card__link { margin-top: 14px; }

@@ -2,10 +2,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Lien de navigation actif selon la page courante
-  const current = window.location.pathname.split('/').pop() || 'index.html';
+  const pageName = (path) => (path.split('/').pop() || 'index').replace(/\.html$/, '');
+  const current = pageName(window.location.pathname);
   document.querySelectorAll('.nav__links a, .bottom-nav__link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href === current) link.classList.add('active');
+    if (href && pageName(href) === current) link.classList.add('active');
   });
 
   // Menu "Plus" de la barre de navigation mobile
@@ -108,15 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
           successBox.textContent = 'WhatsApp va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
           successBox.classList.add('show');
         }
-        const text = `Bonjour, je suis ${nom}.%0AObjet : ${objet}%0ATéléphone : ${telephone}%0AEmail : ${email}%0A%0A${message}`;
-        window.location.href = `https://wa.me/2250153203637?text=${text}`;
+        const text = `Bonjour, je suis ${nom}.\nObjet : ${objet}\nTéléphone : ${telephone}\nEmail : ${email}\n\n${message}`;
+        window.location.href = `https://wa.me/2250153203637?text=${encodeURIComponent(text)}`;
       } else {
         if (successBox) {
           successBox.textContent = 'Votre messagerie va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
           successBox.classList.add('show');
         }
-        const body = `Nom : ${nom}%0D%0AEmail : ${email}%0D%0ATéléphone : ${telephone}%0D%0A%0D%0A${message}`;
-        window.location.href = `mailto:cab.justice.yah@gmail.com?subject=${encodeURIComponent(objet)}&body=${body}`;
+        const body = `Nom : ${nom}\r\nEmail : ${email}\r\nTéléphone : ${telephone}\r\n\r\n${message}`;
+        window.location.href = `mailto:cab.justice.yah@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(body)}`;
       }
     });
   }

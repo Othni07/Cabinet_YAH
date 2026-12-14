@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.wrangler
+.gitignore
+.assetsignore
+.nojekyll
+CLAUDE.md
+wrangler.toml
+build-index.js
