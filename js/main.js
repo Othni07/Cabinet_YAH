@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const current = pageName(window.location.pathname);
   document.querySelectorAll('.nav__links a, .bottom-nav__link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href && pageName(href) === current) link.classList.add('active');
+    if (href && pageName(href) === current) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
   });
 
   // Menu "Plus" de la barre de navigation mobile
@@ -26,6 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
         bottomNav.classList.remove('open');
         moreToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bottomNav.classList.contains('open')) {
+        bottomNav.classList.remove('open');
+        moreToggle.setAttribute('aria-expanded', 'false');
+        moreToggle.focus();
+      }
     });
     document.addEventListener('click', (e) => {
       if (bottomNav.classList.contains('open') && !bottomNav.contains(e.target)) {
@@ -72,7 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
   onScroll();
 
   backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
   // Formulaire de contact — envoi par email ou par message WhatsApp, sans backend
@@ -82,8 +93,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   methodBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      methodBtns.forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+      methodBtns.forEach(b => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       contactMethod = btn.dataset.method;
       const submitBtn = form && form.querySelector('button[type="submit"]');
       if (submitBtn) {
@@ -106,15 +119,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (contactMethod === 'whatsapp') {
         if (successBox) {
-          successBox.textContent = 'WhatsApp va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
           successBox.classList.add('show');
+          successBox.textContent = 'WhatsApp va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
         }
         const text = `Bonjour, je suis ${nom}.\nObjet : ${objet}\nTéléphone : ${telephone}\nEmail : ${email}\n\n${message}`;
         window.location.href = `https://wa.me/2250153203637?text=${encodeURIComponent(text)}`;
       } else {
         if (successBox) {
-          successBox.textContent = 'Votre messagerie va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
           successBox.classList.add('show');
+          successBox.textContent = 'Votre messagerie va s\'ouvrir avec votre message pré-rempli à destination du cabinet.';
         }
         const body = `Nom : ${nom}\r\nEmail : ${email}\r\nTéléphone : ${telephone}\r\n\r\n${message}`;
         window.location.href = `mailto:cab.justice.yah@gmail.com?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(body)}`;
